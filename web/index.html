@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lazy Learning. — Reading</title><link rel="stylesheet" href="/uix/shell.css"><script defer src="/core/storage.js"></script>
+<script defer src="/core/login.js"></script>
+<script defer src="/modules/reading/scoring.js"></script>
+<script defer src="/modules/reading/navigation.js"></script>
+<script defer src="/modules/reading/review.js"></script>
+<script defer src="/modules/registry.js"></script>
+<script defer src="/core/homepage.js"></script></head>
+<body>
+<header><button class="brand" id="home" aria-label="Lazy Learning home"><i>Lazy</i><b>Learning.</b></button><div id="context"></div><div class="header-right"><span id="student"></span><button id="autosave" hidden>Autosave on</button><span id="save-status" role="status"></span><button id="logout" hidden>Switch user</button></div></header>
+<main id="menu"></main>
+<section id="reader" hidden><iframe id="frame" title="Reading and questions"></iframe><footer><div class="upper"><button id="review" type="button">Review answers</button><div id="passage-nav" aria-label="Passage navigation"></div><div class="actions"><span id="progress"></span><button id="submit" class="submit">Submit answers</button></div></div><div class="strip"><nav id="questions-nav" aria-label="Questions 1 to 40"></nav></div></footer></section>
+<dialog id="result" aria-labelledby="result-title"><div class="result-head"><div><h2 id="result-title">Test result</h2><div id="score"></div><div id="breakdown"></div></div><button id="close-result" aria-label="Close results">×</button></div><div class="result-table"><table><thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th></tr></thead><tbody id="rows"></tbody></table></div><div class="result-foot"><button id="return-reading" class="submit">Return to reading</button></div></dialog>
+</body></html>

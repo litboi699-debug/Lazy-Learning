@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101F28">
+<title>Reading workspace | Lazy Learning.</title>
+<link rel="stylesheet" href="/uix/style.css">
+<script defer src="/modules/reading/reader.js"></script>
+<script defer src="/functions/summary.js"></script>
+<script defer src="/functions/delete.js"></script>
+<script defer src="/functions/fold.js"></script>
+<script defer src="/functions/selection.js"></script>
+<script defer src="/modules/reading/questions.js"></script>
+<script defer src="/modules/reading/activity.js"></script>
+</head>
+<body>
+<main class="workspace">
+  <section class="pane reading-pane" aria-labelledby="reading-heading">
+    <div class="pane-head"><div><span class="eyebrow">READING PASSAGE <span id="passage-index"></span></span><h1 id="reading-heading"></h1></div></div>
+    <div class="scroll-area reading-scroll" id="reading-scroll">
+      <div class="passage" id="passage"></div>
+    </div>
+  </section>
+  <section class="pane question-pane" aria-labelledby="question-heading">
+    <div class="pane-head"><div><span class="eyebrow">PRACTICE</span><h2 id="question-heading">Questions <span id="question-range"></span></h2></div><div class="answer-status"><span id="progress" class="progress" aria-live="polite"></span><button id="clear-answers" type="button" disabled>Clear answers</button></div></div>
+    <div class="scroll-area questions-scroll" id="questions"></div>
+  </section>
+</main>
+<nav id="question-nav" hidden></nav>
+<div class="floating toolbar" id="toolbar" hidden role="group" aria-label="Selected text actions">
+  <button data-action="highlight" aria-label="Highlight" title="Highlight"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 11 8-8 4 4-8 8M9 11l4 4-3 4-5-5 4-3M5 14l-2 6 6-2"/></svg></button><button data-action="clear" aria-label="Clear" title="Clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 21-5-5a2 2 0 0 1 0-3L13 2l9 9-10 10H7Zm0-10 9 9M12 21h10"/></svg></button><button data-action="fold" aria-label="Fold" title="Fold"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M3 20h18M12 5v6m-4-4 4 4 4-4M12 19v-6m-4 4 4-4 4 4"/></svg></button><button data-action="delete" aria-label="Delete" title="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button><button data-action="copy" aria-label="Copy" title="Copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+</div>
+<form class="floating fold-form" id="fold-form" hidden>
+  <label for="fold-label" id="fold-label-caption">Your umbrella word</label><div class="fold-input-row"><input id="fold-label" maxlength="100" autocomplete="off" required><button class="primary" id="fold-submit" type="submit">Fold</button><button type="button" id="cancel-fold" aria-label="Cancel fold">×</button></div>
+</form>
+<div class="floating undo-pop" id="undo-pop" hidden><button id="fold-undo" type="button">Undo</button><button id="fold-edit" type="button">Edit</button></div>
+<div class="floating trash-pop" id="trash-pop" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="clear-dialog" aria-labelledby="clear-title">
+  <h2 id="clear-title">Clear answers for this passage?</h2>
+  <p>Your highlights, folds, deleted text and summaries will stay as they are.</p>
+  <div class="dialog-footer"><button id="cancel-clear" autofocus>Cancel</button><button class="primary" id="confirm-clear">Clear answers</button></div>
+</dialog>
+</body>
+</html>
