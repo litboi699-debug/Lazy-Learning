@@ -1,5 +1,5 @@
 let viewCount=0;
-const books={15:[1,3]};
+const books={15:[1,2,3]};
 function readingMenu(which,wrap,cards){
   if(which==='reading'){
     wrap.append(el('h1','','Reading'));

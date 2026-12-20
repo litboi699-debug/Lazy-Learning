@@ -13,7 +13,7 @@ for(const html of ['/','/passage.html']){
   const text=await (await call(html)).text();
   for(const [,path] of text.matchAll(/(?:href|src)="(\/[^"]+)"/g))await call(path);
 }
-for(const t of [1,3]){
+for(const t of [1,2,3]){
   const KEYS={},pairOf={};
   for(const p of [1,2,3]){
     const data=await (await call('/modules/reading/cambridge/book-15/test-0'+t+'/passage-0'+p+'.json')).json();
@@ -33,14 +33,18 @@ for(const t of [1,3]){
     assert.equal(score({23:'C',24:'C'}),1);
     assert.equal(score({23:'D',24:'A'}),1);
   }
+  if(t===2){
+    assert.equal(score({...perfect,21:'insulating fat',22:'carbon emissions'}),40);
+    assert.equal(score({...perfect,38:'TRUE',39:'FALSE'}),38);
+  }
   console.log('Test',t,'passed scoring and content checks');
 }
 const api='/api/progress';
-for(const username of ['alpha','beta'])for(const test of ['15/3','15/1']){
+for(const username of ['alpha','beta'])for(const test of ['15/3','15/1','15/2']){
   const state={version:1,passages:{1:{answers:[[1,username+test]],sections:[{summary:'note'}]},2:{answers:[[14,'A']]}}};
   await call(api,{username,test,state});
 }
-for(const username of ['alpha','beta'])for(const test of ['15/3','15/1']){
+for(const username of ['alpha','beta'])for(const test of ['15/3','15/1','15/2']){
   const {state}=await (await call(api+'?username='+username.toUpperCase()+(test==='15/3'?'':'&test='+test))).json();
   assert.equal(state.passages[1].answers[0][1],username+test);
   assert.equal(state.passages[1].sections[0].summary,'note');

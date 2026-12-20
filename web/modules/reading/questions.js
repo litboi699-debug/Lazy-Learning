@@ -170,6 +170,22 @@ function renderGroup(g){
     case 'match':
       if(g.label)optionList(section,g.bank,'endings');
       return matchFor(section,g.matches,g.bank);
+    case 'word-bank':{
+      optionList(section,g.bank,'word-bank');
+      section.append(make('h4','summary-title',g.summaryTitle));
+      for(const line of g.lines){
+        const part=make('p','completion-line');
+        for(const piece of line){
+          if(typeof piece==='string')part.append(questionText(piece));
+          else{
+            const wrap=make('span','inline-answer');wrap.id='question-'+piece;
+            wrap.append(numberChip(piece),dropdown(piece,g.bank));part.append(wrap);
+          }
+        }
+        section.append(part);
+      }
+      return;
+    }
     case 'pair':return twoChoices(section,g);
     case 'table':{
       const table=make('table','timeline');
