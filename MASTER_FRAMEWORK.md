@@ -228,6 +228,10 @@ Minimum integration test: log in with a test account, open Test 3 and save an an
 
 ## 15. Modular GitHub package, December 2026
 
-This section describes the downloadable branch only. The earlier sections document the live reference and its history. Tests 1 and 3 are enabled in this package. Test 1 uses grouped questions, a completion table, matching dropdowns and two-choice checkboxes. Grade each distinct correct selection once in either order. Use the same variant-aware scoring for review, navigation and submission. Preserve all 11 Driverless cars paragraphs and label only section starts A–G.
+This section describes the downloadable branch only. The earlier sections document the live reference and its history. Tests 1, 2 and 3 are enabled in this package. Test 1 uses grouped questions, a completion table, matching dropdowns and two-choice checkboxes. Grade each distinct correct selection once in either order. Use the same variant-aware scoring for review, navigation and submission. Preserve all 11 Driverless cars paragraphs and label only section starts A–G.
 
 The module registry, source layout, local launch and database upgrade are documented in README.md. Test 3 keeps the original progress table. Additional tests use test_progress keyed by normalized username and book/test, with passage snapshots inside each record. This package does not change the live site or include any existing student records. Run npm test and use section 11 for manual regression checks before deployment.
+
+## Platform revision · local review
+
+The current implementation of login opens Home directly. Reading requests the appropriate saved record when a test is chosen. Other modules have independent entry points and record keys. Use the current README module contract and local Studio instructions for this revision. Prior details about a Reading-only shell are historical. Do not enable Studio in a public deployment.
