@@ -2,9 +2,16 @@ $('reading-heading').textContent=CONTENT.title;$('passage-index').textContent=PA
 pane.append(make('p','instructions passage-instruction',CONTENT.passageInstruction));if(CONTENT.subtitle)pane.append(make('p','subtitle',CONTENT.subtitle));
 for(const p of paragraphs){
   const article=make('article','paragraph');article.dataset.paragraph=p.index;
-  const tools=make('div','paragraph-tools'),trash=button('Trash','icon-button trash-button','trash');trash.dataset.trash=p.index;p.trashButton=trash;if(CONTENT.paragraphLabels||CONTENT.labels?.[p.index])tools.append(make('span','para-label',paragraphNumber(p)));tools.append(trash);
+  const tools=make('div','paragraph-tools'),trash=button('Trash','icon-button trash-button','trash');trash.dataset.trash=p.index;if(toolEnabled(settings,'delete'))p.trashButton=trash;if(CONTENT.paragraphLabels||CONTENT.labels?.[p.index])tools.append(make('span','para-label',paragraphNumber(p)));if(p.trashButton)tools.append(trash);
   p.reading=make('p','reading-text');p.reading.tabIndex=0;p.reading.dataset.paragraph=p.index;p.reading.setAttribute('aria-label','Paragraph '+paragraphNumber(p)+'. Use arrows to select a word and Shift plus arrows to extend. Press Enter for actions.');
-  p.summaryEl=make('div','summary-area');article.append(tools,p.reading,p.summaryEl);pane.append(article);renderText(p);renderSummary(p);
+  article.append(tools,p.reading);
+  if(toolEnabled(settings,'summary')){
+    p.summaryEl=make('div','summary-area');
+    article.append(p.summaryEl);
+    renderSummary(p);
+  }
+  pane.append(article);
+  renderText(p);
 }
 if(CONTENT.glossary)pane.append(make('h3','q-section-heading','Glossary'),make('p','instructions',CONTENT.glossary));
 renderQuestions();

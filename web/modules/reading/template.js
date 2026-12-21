@@ -1,0 +1,5 @@
+// Reading owns the Cambridge journey, review controls and legacy save format.
+host.innerHTML = `<section id="reader" hidden><iframe id="frame" title="Reading and questions"></iframe><footer><div class="upper"><button id="review" type="button">Review answers</button><div id="passage-nav" aria-label="Passage navigation"></div><div class="actions"><span id="progress"></span><button id="submit" class="submit">Submit answers</button></div></div><div class="strip"><nav id="questions-nav" aria-label="Questions 1 to 40"></nav></div></footer></section>
+<dialog id="result" aria-labelledby="result-title"><div class="result-head"><div><h2 id="result-title">Test result</h2><div id="score"></div><div id="breakdown"></div></div><button id="close-result" aria-label="Close results">×</button></div><div class="result-table"><table><thead><tr><th>Question</th><th>Your answer</th><th>Correct answer</th></tr></thead><tbody id="rows"></tbody></table></div><div class="result-foot"><button id="return-reading" class="submit">Return to reading</button></div></dialog>
+`;
+host.hidden = false;

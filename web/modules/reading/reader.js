@@ -8,7 +8,12 @@ const icon=name=>({trash:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M
 const button=(label,cls,svg)=>{const b=make('button',cls);b.type='button';b.setAttribute('aria-label',label);b.title=label;if(svg)b.innerHTML=icon(svg);else b.textContent=label;return b};
 const pane=$('passage'), workspace=document.querySelector('.workspace'), toolbar=$('toolbar'), foldForm=$('fold-form'), undoPop=$('undo-pop'), trashPop=$('trash-pop');
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FOLD_MS=550,DELETE_MS=750;
+const passageKey = parent.readTestId(view) + '/' + PASSAGE;
+const settings = parent.previewSettings?.(view) ?? readerSettings(CONTENT.contentType || 'cambridge', passageKey);
+workspace.dataset.layout = settings.layout;
+workspace.style.setProperty('--restore-time', settings.timing.restore + 'ms');
+const FOLD_MS = settings.timing.fold;
+const DELETE_MS = settings.timing.delete;
 let selection=null, selectedNodes=new Set(), nativeRange=null, editTarget=null, drag=null, pointerFrame=0, pendingPoint=null, foldId=0, deleteId=0, undoTarget=null, trashTarget=null, undoTimer=0, toastTimer=0, lastTap=null;
 function textState(sentences,index){
   const text=sentences.join(''), boundaries=[];let sum=0;
@@ -27,8 +32,8 @@ function renderText(p,restored=new Set()){
   const map=new Map();p.folds.forEach(f=>{for(let i=f.a;i<=f.b;i++)map.set(i,f)});
   const appendGap=(t,container)=>{if((!first||t===p.tokens[0])&&t.gap)container.append(document.createTextNode(t.gap));first=false};
   for(let i=0;i<p.tokens.length;i++){
-    if(p.deleted.has(i))continue;
-    const t=p.tokens[i],f=map.get(i);
+    if(toolEnabled(settings,'delete') && p.deleted.has(i))continue;
+    const t=p.tokens[i],f=toolEnabled(settings,'fold') && map.get(i);
     if(f&&!f.expanded){
       if(activeGroup)activeGroup=null;
       appendGap(t,fragment);

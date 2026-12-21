@@ -1,5 +1,5 @@
 let viewCount=0;
-const books={15:[1,2,3]};
+
 function readingMenu(which,wrap,cards){
   if(which==='reading'){
     wrap.append(el('h1','','Reading'));
@@ -24,7 +24,7 @@ async function openTest(n){
     async function read(url){const response=await fetch(url);if(!response.ok)throw Error();return response.json()}
     const pages=await Promise.all([1,2,3].map(i=>read(base+'/passage-0'+i+'.json')));
     const saved=sessions[id]||(await read('/api/progress?username='+encodeURIComponent(name)+'&test='+encodeURIComponent(id))).state||blank();
-    if(name!==username||page!=='book'||menu!==$('menu').firstChild)return;
+    if(signal.aborted||page!=='book'||menu!==$('menu').firstChild)return;
     testId=id;content=pages;state=sessions[id]=saved;state.revealed??=[];
     ranges=pages.map(p=>{const ns=Object.keys(p.answers).map(Number);return [ns[0],ns.at(-1)]});
     KEYS=Object.assign({},...pages.map(p=>p.answers));pairOf={};
