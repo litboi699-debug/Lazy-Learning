@@ -1,3 +1,12 @@
-function login(wrap){ wrap.append(el('h1','','Learn at your own pace.'),el('p','','Enter your username to continue where you left off.'));const f=el('form'),label=el('label','','Username'),i=el('input');i.id='username';label.htmlFor=i.id;i.required=true;i.maxLength=64;i.autocomplete='username';i.placeholder='Your username';const b=el('button','submit','Continue');b.type='submit';const hint=el('p','hint','Use the same username on any computer.');f.append(label,i,b,hint);wrap.append(f);f.onsubmit=async e=>{e.preventDefault();const name=i.value.trim();if(!name)return;b.disabled=true;hint.textContent='Loading your progress…';try{const r=await fetch('/api/progress?username='+encodeURIComponent(name));if(!r.ok)throw Error();const data=await r.json();username=name;testId='15/3';state=data.state||blank();sessions={[testId]:state};state.revealed??=[];autosave=true;dirty=false;$('student').textContent=name;$('logout').hidden=false;$('autosave').hidden=false;$('autosave').textContent='Autosave on';status('Synced');showMenu('home')}catch{hint.textContent='Could not connect. Please try again.';b.disabled=false}};return}
-$('home').onclick=()=>{if(username)showMenu('home')};
-$('logout').onclick=async()=>{capture();await flush();if(dirty&&autosave){status('Save failed. Retry before switching.');return}username='';state=null;sessions={};content=[];ready=false;$('student').textContent='';$('logout').hidden=true;$('autosave').hidden=true;status('');showMenu('login')};$('autosave').onclick=()=>{if(autosave){capture();flush();autosave=false;status('Autosave paused')}else{autosave=true;schedule()}$('autosave').textContent=autosave?'Autosave on':'Autosave off'};window.addEventListener('pagehide',()=>{capture();flush()});document.addEventListener('visibilitychange',()=>{if(document.hidden){capture();flush()}});
+export function login(menu,enter) {
+  menu.innerHTML = `<div class="login"><h1>Learn at your own pace.</h1>
+    <p>Enter your username to continue where you left off.</p>
+    <form><label for="username">Username</label>
+    <input id="username" required maxlength="64" autocomplete="username" placeholder="Your username">
+    <button class="submit">Continue</button><p class="hint">Use the same username on any computer.</p></form></div>`;
+  menu.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const name = menu.querySelector('input').value.trim();
+    if(name) enter(name);
+  };
+}
