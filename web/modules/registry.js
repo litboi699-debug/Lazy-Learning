@@ -1,7 +1,6 @@
-// Add a card here and its implementation under modules/<name>/.
-const modules=[
-  {name:'Reading',icon:'▤',open:()=>showMenu('reading')},
-  {name:'Writing',icon:'✎'},
-  {name:'Listening',icon:'◉'},
-  {name:'Speaking',icon:'♬'}
+export const modules = [
+  {id:'reading',name:'Reading',icon:'▤',entry:'/modules/reading/entry.js'},
+  {id:'writing',name:'Writing',icon:'✎'},
+  {id:'listening',name:'Listening',icon:'◉'},
+  {id:'speaking',name:'Speaking',icon:'♬'}
 ];
