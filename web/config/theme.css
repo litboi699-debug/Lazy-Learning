@@ -1,0 +1,28 @@
+/* shell */
+:root[data-page="shell"] {
+  --bg:#101f28;
+  --panel:#12232c;
+  --ivory:#e3dfd5;
+  --muted:#9eb2b9;
+  --line:#304650;
+  --blue:#8de5ff;
+  --gold:#f2d19b;
+}
+/* reader */
+:root[data-page="reader"] {
+  --bg:#101F28;
+  --panel:#12232C;
+  --ink:#E3DFD5;
+  --highlight:#986817;
+  --highlight-ink:#F8E8C7;
+  --fold:#07565A;
+  --fold-ink:#C5E4DA;
+  --toolbar:#29444F;
+  --muted:#82969D;
+  --warm:#F2D19B;
+  --summary:#1C3038;
+  --summary-ink:#B9D2CE;
+  --line:#29404a;
+  --green:#9ed8c6;
+  --red:#f2ac9b;
+}
