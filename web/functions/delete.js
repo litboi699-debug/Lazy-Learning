@@ -25,3 +25,5 @@ function renderTrash(p){
   const all=button('Restore all','restore-all');all.disabled=!p.trash.size;all.dataset.restoreAll='true';trashPop.append(all);position(trashPop,p.trashButton.getBoundingClientRect());
 }
 trashPop.addEventListener('click',e=>{if(!trashTarget)return;const b=e.target.closest('button');if(!b)return;if(b.dataset.restoreAll)restore(trashTarget,[...trashTarget.trash.keys()]);else if(b.dataset.restore)restore(trashTarget,[Number(b.dataset.restore)])});
+function atomicRange(s){let {p,a,b}=s;for(const f of overlapping(p,a,b)){a=Math.min(a,f.a);b=Math.max(b,f.b)}return {p,a,b}}
+registerAction('delete', range => removeRange(atomicRange(range)), p => !!p.trashButton);
