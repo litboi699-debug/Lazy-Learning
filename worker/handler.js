@@ -7,8 +7,12 @@ async function progress(req,env,u){
   const raw=read?'':await req.text();
   if(raw.length>400000)return json({error:'Progress too large'},413);
   const data=read?Object.fromEntries(u.searchParams):JSON.parse(raw);
-  const name=nameKey(data.username),test=data.test??'15/3';
-  if(!name||typeof test!=='string'||!/^\d+\/[1-4]$/.test(test))return json({error:'Invalid user or test'},400);
+  const name=nameKey(data.username);
+  const activity = data.activity;
+  const custom = activity !== undefined;
+  if(custom && (typeof activity !== 'string' || !/^[a-z][a-z0-9-]{0,47}\/[a-z0-9_-]{1,96}$/.test(activity) || data.test!==undefined))return json({error:'Invalid activity'},400);
+  const test=custom?'activity:'+activity:data.test??'15/3';
+  if(!name||typeof test!=='string'||!custom&&!/^\d+\/[1-4]$/.test(test))return json({error:'Invalid user or test'},400);
   // Original Test 3 clients and records keep their existing table and key.
   const original=test==='15/3',args=original?[name]:[name,test];
   if(read){
@@ -17,7 +21,7 @@ async function progress(req,env,u){
     const row=await env.DB.prepare(sql).bind(...args).first();
     return json({state:row?JSON.parse(row.snapshot):null});
   }
-  if(data.state?.version!==1||!data.state.passages||typeof data.state.passages!=='object')return json({error:'Invalid state'},400);
+  if(data.state?.version!==1||(!custom&&(!data.state.passages||typeof data.state.passages!=='object')))return json({error:'Invalid state'},400);
   const sql=original?'INSERT INTO progress (username,snapshot,updated_at) VALUES (?,?,?)':
     'INSERT INTO test_progress (username,test,snapshot,updated_at) VALUES (?,?,?,?)';
   await env.DB.prepare(sql+' ON CONFLICT DO UPDATE SET snapshot=excluded.snapshot,updated_at=excluded.updated_at')
