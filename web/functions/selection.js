@@ -58,6 +58,7 @@ function selectionRect(){
   const last=rects[rects.length-1];return last;
 }
 function showToolbar(){const rect=selectionRect();if(rect&&selection){
+  toolbar.classList.toggle('voice-actions',voiceModeActive&&!!selection.p.trashButton);
   foldForm.hidden=true;hideUndo();toolbar.querySelector('[data-action="delete"]').hidden=!selection.p.trashButton;
   toolbar.querySelector('[data-action="fold"]').hidden=!selection.p.allowFold;syncNativeSelection();position(toolbar,rect)
 }}
@@ -81,6 +82,9 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerup',e=>{
   if(!drag)return;const d=drag;if(pointerFrame)cancelAnimationFrame(pointerFrame);pointerFrame=0;
   const h=atPoint(e.clientX,e.clientY);
+  if(voiceModeActive&&d.p.trashButton&&h?.p===d.p&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<=5&&!d.moved){
+    drag=null;clearSelection();window.voiceLineClick?.(h.p,h.node,e.clientY);return;
+  }
   if(d.touch){
     if(d.moved){drag=null;clearSelection();return}
     if(h?.p===d.p){
@@ -121,7 +125,7 @@ toolbar.addEventListener('click',e=>{
   const {p,a,b}=selection;
   if(action==='copy'){copySelected();return}
   if(action==='highlight'||action==='clear'){
-    for(let i=a;i<=b;i++)if(!p.deleted.has(i)){if(action==='highlight')p.marks.add(i);else p.marks.delete(i);p.nodes[i]?.classList.toggle('mark',action==='highlight'&&p.nodes[i]?.classList.contains('token'))}
+    for(let i=a;i<=b;i++)if((voiceModeActive&&p.trashButton)||!p.deleted.has(i)){if(action==='highlight')p.marks.add(i);else p.marks.delete(i);p.nodes[i]?.classList.toggle('mark',action==='highlight'&&p.nodes[i]?.classList.contains('token'))}
     clearSelection();requestSave();return;
   }
   if(action==='fold'&&p.allowFold){
