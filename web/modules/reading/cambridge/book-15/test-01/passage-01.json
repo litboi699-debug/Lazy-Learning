@@ -1,4 +1,5 @@
 {
+  "voice": {"manifest": "/voice/cambridge/book-15/test-01/passage-01/manifest.json"},
   "title": "Nutmeg - a valuable spice",
   "passageInstruction": "You should spend about 20 minutes on Questions 1-13, which are based on Reading Passage 1.",
   "paragraphs": [
