@@ -9,6 +9,7 @@ const button=(label,cls,svg)=>{const b=make('button',cls);b.type='button';b.setA
 const pane=$('passage'), workspace=document.querySelector('.workspace'), toolbar=$('toolbar'), foldForm=$('fold-form'), undoPop=$('undo-pop'), trashPop=$('trash-pop');
 const motion=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const FOLD_MS=550,DELETE_MS=750;
+let voiceModeActive=false;
 let selection=null, selectedNodes=new Set(), nativeRange=null, editTarget=null, drag=null, pointerFrame=0, pendingPoint=null, foldId=0, deleteId=0, undoTarget=null, trashTarget=null, undoTimer=0, toastTimer=0, lastTap=null;
 function textState(sentences,index){
   const text=sentences.join(''), boundaries=[];let sum=0;
@@ -24,10 +25,10 @@ function textState(sentences,index){
 const paragraphs=CONTENT.paragraphs.map(textState);
 function renderText(p,restored=new Set()){
   const fragment=document.createDocumentFragment();p.nodes=[];let first=true, activeGroup=null;
-  const map=new Map();p.folds.forEach(f=>{for(let i=f.a;i<=f.b;i++)map.set(i,f)});
+  const map=new Map(),original=voiceModeActive&&!!p.trashButton;if(!original)p.folds.forEach(f=>{for(let i=f.a;i<=f.b;i++)map.set(i,f)});
   const appendGap=(t,container)=>{if((!first||t===p.tokens[0])&&t.gap)container.append(document.createTextNode(t.gap));first=false};
   for(let i=0;i<p.tokens.length;i++){
-    if(p.deleted.has(i))continue;
+    if(!original&&p.deleted.has(i))continue;
     const t=p.tokens[i],f=map.get(i);
     if(f&&!f.expanded){
       if(activeGroup)activeGroup=null;
