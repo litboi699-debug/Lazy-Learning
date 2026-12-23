@@ -1,0 +1,17 @@
+/* Editable appearance only: no audio or timing logic. */
+:root{
+  --voice-glow-color:#fff;
+  --voice-glow-halo:#d8f2ff;
+  --voice-glow-ms:90ms;
+  --voice-glow-radius:8px;
+}
+.voice-mode .reading-pane .token{transition:color var(--voice-glow-ms),text-shadow var(--voice-glow-ms)}
+.voice-mode .reading-pane .token.voice-spoken{
+  color:var(--voice-glow-color);
+  text-shadow:0 0 3px var(--voice-glow-color),0 0 var(--voice-glow-radius) var(--voice-glow-halo),0 0 16px #b9dfff80;
+}
+.voice-mode .reading-pane .token.mark.voice-spoken{color:var(--highlight-ink);text-shadow:none;outline:2px solid var(--voice-glow-color);outline-offset:1px}
+.voice-toggle{border:1px solid #496473;border-radius:16px;padding:6px 10px;font-size:12px;white-space:nowrap;color:#dae8ef;flex:none}
+.voice-toggle[aria-pressed="true"],.voice-paragraph[aria-pressed="true"]{color:#e5f6ff;background:#36566a;box-shadow:0 0 8px #bbdeff36}
+.voice-mode .reading-pane .reading-text{cursor:pointer}
+.voice-mode .reading-pane .trash-button,.voice-mode .reading-pane .summary-area,.toolbar.voice-actions button:not([data-action="highlight"]):not([data-action="clear"]){display:none!important}
