@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "passageId": "15/1/1",
+  "title": "Nutmeg",
+  "alignment": "acoustic-forced-alignment; pilot review pending",
+  "timings": "timings.json",
+  "paragraphs": [
+    {
+      "audio": "paragraph-01.mp3",
+      "durationMs": 69512,
+      "sourceStartMs": 0,
+      "tokenCount": 174,
+      "textSha256": "98e4a534a40ddec1a4db2c28c98a558ca6e98ec42878140ece76efeb8d15a10a"
+    },
+    {
+      "audio": "paragraph-02.mp3",
+      "durationMs": 39628,
+      "sourceStartMs": 69460,
+      "tokenCount": 98,
+      "textSha256": "c20681e0b6efa6c1bd40e18d048b768a0da814f7ce843443181813c666baaf4f"
+    },
+    {
+      "audio": "paragraph-03.mp3",
+      "durationMs": 42841,
+      "sourceStartMs": 109055,
+      "tokenCount": 111,
+      "textSha256": "c4b8e7ec795adbcc6a2b7cdfad4f4a3914c2b42ded8f7167343d5d43653e976e"
+    },
+    {
+      "audio": "paragraph-04.mp3",
+      "durationMs": 64575,
+      "sourceStartMs": 151850,
+      "tokenCount": 163,
+      "textSha256": "f530ada64eacf287e8e2fd5dd15ffb5492d8c20eb42b47e6b645c47424b02af3"
+    },
+    {
+      "audio": "paragraph-05.mp3",
+      "durationMs": 118021,
+      "sourceStartMs": 216375,
+      "tokenCount": 293,
+      "textSha256": "83ca51e98ee6055575934df4ffd08dd461776cf52abb5169d607a57c8c1505f8"
+    },
+    {
+      "audio": "paragraph-06.mp3",
+      "durationMs": 51801,
+      "sourceStartMs": 334345,
+      "tokenCount": 122,
+      "textSha256": "48437035b1e4f38400a36176845f606cdb0f4ef7b47d34a83dbe051c930717e9"
+    },
+    {
+      "audio": "paragraph-07.mp3",
+      "durationMs": 15804,
+      "sourceStartMs": 386095,
+      "tokenCount": 42,
+      "textSha256": "21564568952cb6c0404c5ad5cd6d64e1ced7bb5b0d3d3ee9da5af729d561472a"
+    }
+  ]
+}
