@@ -51,3 +51,5 @@ for(const username of ['alpha','beta'])for(const test of ['15/3','15/1','15/2'])
   assert.equal(state.passages[2].answers[0][0],14);
 }
 console.log('Passed independent users, tests, passages and legacy lookup');
+
+await import('./voice-test.mjs');

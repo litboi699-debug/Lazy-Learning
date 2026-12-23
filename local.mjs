@@ -15,6 +15,19 @@ export function database(file){
 if(import.meta.main){
   const env={DB:database('progress.sqlite')};
   createServer(async(req,res)=>{
+    const path=new URL(req.url,'http://localhost').pathname;
+    if(/^\/voice\/cambridge\/book-\d+\/test-\d+\/passage-\d+\/paragraph-\d+\.mp3$/.test(path)){
+      const file='dist/voice-assets'+path;
+      if(!fs.existsSync(file)){res.writeHead(404);res.end();return;}
+      const size=fs.statSync(file).size,range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
+      const start=range?Number(range[1]):0,end=range&&range[2]?Math.min(Number(range[2]),size-1):size-1;
+      if(start>end){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}
+      const headers={'Content-Type':'audio/mpeg','Accept-Ranges':'bytes','Content-Length':end-start+1};
+      if(range)headers['Content-Range']='bytes '+start+'-'+end+'/'+size;
+      res.writeHead(range?206:200,headers);
+      if(req.method==='HEAD')res.end();else fs.createReadStream(file,{start,end}).pipe(res);
+      return;
+    }
     const chunks=[];
     for await(const chunk of req)chunks.push(chunk);
     const response=await worker.fetch(new Request('http://localhost'+req.url,{method:req.method,body:chunks.length?Buffer.concat(chunks):undefined}),env);

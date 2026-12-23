@@ -7,3 +7,6 @@ binding = "DB"
 database_name = "lazy-learning-db"
 database_id = "30637d02-8347-48f5-8893-03f77ce3f4c1"
 migrations_dir = "drizzle"
+
+[assets]
+directory = "./dist/voice-assets"
